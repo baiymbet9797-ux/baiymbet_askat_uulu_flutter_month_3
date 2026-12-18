@@ -11,7 +11,7 @@ class SettingsPage extends StatelessWidget {
       create: (context) => SettingsCubit(),
       child: BlocBuilder<SettingsCubit, bool>(
         builder: (context, isDarkTheme) {
-          // Определяем цвета в зависимости от текущего состояния (false или true)
+         
           final backgroundColor = isDarkTheme
               ? const Color(0xFF121212)
               : Colors.white;
