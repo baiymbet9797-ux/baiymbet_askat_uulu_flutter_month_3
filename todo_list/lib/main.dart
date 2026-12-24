@@ -1,27 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todo_list/home/home_cubit.dart';
 import 'package:todo_list/home/home_page.dart';
+import 'package:todo_list/onboarding/onboarding_page.dart';
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
-  runApp(const MyApp());
+  final prefs = await SharedPreferences.getInstance();
+  final bool isOnboardingViewed = prefs.getBool('isOnboardingViewed') ?? false;
+
+  runApp(MyApp(isOnboardingViewed: isOnboardingViewed));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.isOnboardingViewed});
+  final bool isOnboardingViewed;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context ) => HomeCubit(),
+      create: (context) => HomeCubit(),
       child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Мои задачи',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
+        debugShowCheckedModeBanner: false,
+        title: 'Мои задачи',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+          useMaterial3: true,
+        ),
+         home: isOnboardingViewed
+            ?  MyHomePage(title: 'Мои задачи')
+            :  OnboardingPage(),
       ),
-      home: const MyHomePage(title: 'Мои задачи'),),  
     );
   }
 }
