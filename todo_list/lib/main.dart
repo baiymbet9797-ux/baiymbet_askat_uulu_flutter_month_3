@@ -1,11 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:flutter/material.dart'; 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:todo_list/home/home_cubit.dart';
 import 'package:todo_list/home/home_page.dart';
 import 'package:todo_list/onboarding/onboarding_page.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+  await Hive.openBox('todosBox');
 
   final prefs = await SharedPreferences.getInstance();
   final bool isOnboardingViewed = prefs.getBool('isOnboardingViewed') ?? false;
@@ -28,9 +33,9 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
           useMaterial3: true,
         ),
-         home: isOnboardingViewed
-            ?  MyHomePage(title: 'Мои задачи')
-            :  OnboardingPage(),
+        home: isOnboardingViewed
+            ? MyHomePage(title: 'Мои задачи')
+            : OnboardingPage(),
       ),
     );
   }
